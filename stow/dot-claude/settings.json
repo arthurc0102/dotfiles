@@ -14,16 +14,6 @@
           }
         ]
       }
-    ],
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/tmux-notify.sh"
-          }
-        ]
-      }
     ]
   },
   "respondToBashCommands": false,
