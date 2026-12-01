@@ -60,13 +60,13 @@ readonly SHIM_DIR="${HOME}/.claude/hooks/bin"
 [[ "$(uname -s)" == Darwin ]] || exit 0
 
 # Don't advertise a PATH entry we haven't got. Pull this repo without re-running
-# setup.zsh, or land a half-finished `stow --restow` (link_config_files uses
+# `make setup`, or land a half-finished `stow --restow` (link_config_files uses
 # --no-folding, so this directory needs a symlink of its own), and the export
 # would point at nothing: ssh would go on resolving `nc` to Apple's build while
 # the transcript showed a clean run. A silent failure that mimics success is the
 # one outcome worse than a loud one.
 if [[ ! -x "${SHIM_DIR}/nc" ]]; then
-    echo "fix-ssh-in-sandbox.sh: ${SHIM_DIR}/nc is missing — re-run setup.zsh (or \`stow --restow\`); ssh in the sandbox is broken." >&2
+    echo "fix-ssh-in-sandbox.sh: ${SHIM_DIR}/nc is missing — re-run \`make -C ${DOTFILES_HOME:-$HOME/.dotfiles} setup\` (or \`stow --restow\`); ssh in the sandbox is broken." >&2
     exit 1
 fi
 

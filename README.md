@@ -7,12 +7,12 @@
 Requires `git` and GNU `stow`.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/arthurc0102/dotfiles/main/setup.zsh | zsh
+curl -fsSL https://raw.githubusercontent.com/arthurc0102/dotfiles/main/scripts/setup.zsh | zsh
 ```
 
 It clones this repo to `$DOTFILES_HOME` (default `~/.dotfiles`) and runs the setup from there.
 
-Or clone it yourself and run `setup.zsh` from the clone, or link config files to the right place by yourself.
+Or clone it yourself and run `make setup` (or `scripts/setup.zsh`) from the clone, or link config files to the right place by yourself.
 
 ## Setup
 
@@ -20,7 +20,7 @@ Or clone it yourself and run `setup.zsh` from the clone, or link config files to
 
 Update name and email in [git config](./stow/dot-config/git/config)
 
-If you need to use multi account, update [git config local](./stow-local/dot-config/git/config.local) create by [setup.zsh](./setup.zsh), see example below.
+If you need to use multi account, update [git config local](./stow-local/dot-config/git/config.local) create by [setup.zsh](./scripts/setup.zsh), see example below.
 
 ```conf
 [includeIf "gitdir:~/projects/work/"]  # The trailing slash is necessary.
@@ -40,7 +40,7 @@ Example for `~/.dotfiles/stow-local/dot-config/git/config.work`
   name = Your Name
 ```
 
-And run [setup.zsh](./setup.zsh) again to link the config file to the right place.
+And run [setup.zsh](./scripts/setup.zsh) again to link the config file to the right place.
 
 To sign commits and tags with an SSH key, add the config below to [git config local](./stow-local/dot-config/git/config.local) (or to a per-account config file).
 

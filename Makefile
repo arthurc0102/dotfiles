@@ -18,3 +18,7 @@ brew-dump:  ## Dump brew packages to Brewfile
 brew-install:  ## Install brew packages from Brewfile
 	brew bundle install --file=Brewfile
 .PHONY: brew-install
+
+setup:  ## Link config files and install tools (scripts/setup.zsh)
+	./scripts/setup.zsh
+.PHONY: setup

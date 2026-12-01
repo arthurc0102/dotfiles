@@ -23,7 +23,7 @@ if [[ ! -f "$repo_root/stow/dot-zshenv" ]]; then
         echo "Install dotfiles"
         git clone https://github.com/arthurc0102/dotfiles.git "$dest"
     fi
-    exec zsh "$dest/setup.zsh"
+    exec zsh "$dest/scripts/setup.zsh"
 fi
 
 # Export before sourcing dot-zshenv, which only defaults DOTFILES_HOME to ~/.dotfiles when it is unset.
