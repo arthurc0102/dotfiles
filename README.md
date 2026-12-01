@@ -76,16 +76,16 @@ mise use -g node@lts
 
 ### Homebrew
 
-Dump brew list
+Dump brew list to Brewfile
 
 ```bash
-brew bundle dump -f --file=Brewfile --no-vscode --no-go --no-cargo --no-uv --no-npm --no-describe
+make brew-dump
 ```
 
 Install from Brewfile
 
 ```bash
-brew bundle --file=Brewfile
+make brew-install
 ```
 
 ## Test

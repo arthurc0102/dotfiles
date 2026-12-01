@@ -4,7 +4,7 @@ alias pd='ping fb.me'
 
 # Git
 if command -v cz > /dev/null; then
-    alias gz='cz c'  # Install package 'commitizen' with npm or pip globally
+    alias gz='cz c'  # Install with `uv tool install commitizen`
 elif command -v uvx > /dev/null; then
     alias gz='uvx --from=commitizen cz c'
 fi
