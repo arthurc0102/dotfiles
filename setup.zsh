@@ -100,18 +100,18 @@ link_config_files() {
     fi
 
     echo "Link config files from '$1'"
-    stow --verbose --dotfiles --no-folding --restow --target=$HOME --ignore='.gitkeep' --dir=$DOTFILES_HOME $1
+    stow --verbose --dotfiles --no-folding --restow --target="$HOME" --ignore='.gitkeep' --dir="$DOTFILES_HOME" "$1"
 }
 
 setup_local_config() {
-    mkdir -pv $DOTFILES_HOME/stow-local/dot-config/git/
-    touch $DOTFILES_HOME/stow-local/dot-config/git/config.local
+    mkdir -pv "$DOTFILES_HOME/stow-local/dot-config/git/"
+    touch "$DOTFILES_HOME/stow-local/dot-config/git/config.local"
 
-    mkdir -pv $DOTFILES_HOME/stow-local/dot-config/zsh/
-    touch $DOTFILES_HOME/stow-local/dot-config/zsh/dot-zshrc.local
+    mkdir -pv "$DOTFILES_HOME/stow-local/dot-config/zsh/"
+    touch "$DOTFILES_HOME/stow-local/dot-config/zsh/dot-zshrc.local"
 
-    mkdir -pv $DOTFILES_HOME/stow-local/dot-config/tmux/
-    touch $DOTFILES_HOME/stow-local/dot-config/tmux/tmux.conf.local
+    mkdir -pv "$DOTFILES_HOME/stow-local/dot-config/tmux/"
+    touch "$DOTFILES_HOME/stow-local/dot-config/tmux/tmux.conf.local"
 
     link_config_files stow-local
 }
