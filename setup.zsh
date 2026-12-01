@@ -71,8 +71,10 @@ install_doom_emacs() {
     else
         echo "Install doom emacs"
         git clone --depth 1 https://github.com/doomemacs/doomemacs $XDG_CONFIG_HOME/emacs
-        $XDG_CONFIG_HOME/emacs/bin/doom install
-        $XDG_CONFIG_HOME/emacs/bin/doom sync
+        # --force (a global flag, so it goes before the subcommand) auto-accepts every prompt,
+        # e.g. "Generate an envvar file?" in install, so the setup never waits for input.
+        $XDG_CONFIG_HOME/emacs/bin/doom --force install
+        $XDG_CONFIG_HOME/emacs/bin/doom --force sync
         ln -svf $XDG_CONFIG_HOME/emacs/bin/doom $HOME/.local/bin/doom
     fi
 }
