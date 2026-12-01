@@ -23,7 +23,16 @@ if [[ ! -f "$repo_root/stow/dot-zshenv" ]]; then
         echo "Install dotfiles"
         git clone https://github.com/arthurc0102/dotfiles.git "$dest"
     fi
-    exec zsh "$dest/scripts/setup.zsh"
+
+    # When piped, stdin is still the curl pipe, holding the rest of this script: anything that reads
+    # stdin later (an installer's question, a sudo password) would read script text instead of the
+    # keyboard. Hand the re-run the terminal instead, but only if /dev/tty opens: without a terminal
+    # (Docker, CI) a failed redirect on exec would abort the script, so keep stdin as it is there.
+    script="$dest/scripts/setup.zsh"
+    if [[ ! -t 0 ]] && { : < /dev/tty } 2> /dev/null; then
+        exec zsh "$script" < /dev/tty
+    fi
+    exec zsh "$script"
 fi
 
 # Export before sourcing dot-zshenv, which only defaults DOTFILES_HOME to ~/.dotfiles when it is unset.
