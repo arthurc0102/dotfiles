@@ -5,6 +5,14 @@ set -e
 check() {
     command -v git > /dev/null || { echo "Git not installed."; exit 1; }
     command -v stow > /dev/null || { echo "GNU Stow not installed."; exit 1; }
+
+    # Stow before 2.4 ignores --no-folding for --dotfiles packages: it links all of ~/.config to the
+    # repo (so files later written there land in the repo), then aborts on stow-local.
+    # `stow --version` prints e.g. "stow (GNU Stow) version 2.4.1": take the last word of the first line.
+    local stow_version=$(stow --version)
+    stow_version=${${stow_version%%$'\n'*}##* }
+    autoload -Uz is-at-least
+    is-at-least 2.4 "$stow_version" || { echo "GNU Stow $stow_version is too old, 2.4 or later is required."; exit 1; }
 }
 
 check
