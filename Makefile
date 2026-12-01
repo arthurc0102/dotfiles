@@ -12,7 +12,7 @@ help: Makefile
 .PHONY: help
 
 brew-dump:  ## Dump brew packages to Brewfile
-	brew bundle dump -f --file=Brewfile --no-vscode --no-go --no-cargo
+	brew bundle dump -f --file=Brewfile --no-vscode --no-go --no-cargo --no-uv --no-npm --no-describe
 .PHONY: brew-dump
 
 brew-install:  ## Install brew packages from Brewfile
