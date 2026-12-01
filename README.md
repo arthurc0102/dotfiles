@@ -4,8 +4,15 @@
 
 ## Install
 
-1. Clone this repo: `git clone https://github.com/arthurc0102/dotfiles.git ~/.dotfiles`.
-2. Run setup script: `~/.dotfiles/setup.zsh` or link config file to the right place by yourself.
+Requires `git` and GNU `stow`.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/arthurc0102/dotfiles/main/setup.zsh | zsh
+```
+
+It clones this repo to `$DOTFILES_HOME` (default `~/.dotfiles`) and runs the setup from there.
+
+Or clone it yourself and run `setup.zsh` from the clone, or link config files to the right place by yourself.
 
 ## Setup
 

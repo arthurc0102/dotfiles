@@ -2,22 +2,33 @@
 
 set -e
 
-source $(dirname $0)/stow/dot-zshenv  # Load variables, like DOTFILES_HOME and XDG etc.
-
 check() {
     command -v git > /dev/null || { echo "Git not installed."; exit 1; }
     command -v stow > /dev/null || { echo "GNU Stow not installed."; exit 1; }
 }
 
-install_dotfiles() {
-    if [[ -d $DOTFILES_HOME ]]; then
-        echo "Dotfiles already installed"
-        return
-    fi
+check
 
-    echo "Install dotfiles"
-    git clone https://github.com/arthurc0102/dotfiles.git "$DOTFILES_HOME"
-}
+# Resolve the repo root from this script's real path (`:A` follows symlinks), so the script works
+# from any cwd and from any directory inside the repo. It is not a dotfiles repo when the script is
+# piped in (`curl ... | zsh`): $0 is then the shell itself and resolves to the cwd.
+repo_root=$(git -C "${0:A:h}" rev-parse --show-toplevel 2> /dev/null) || true
+
+# Bootstrap for `curl ... | zsh`: clone the repo if needed, then re-run the setup script from the clone.
+if [[ ! -f "$repo_root/stow/dot-zshenv" ]]; then
+    dest="${DOTFILES_HOME:-$HOME/.dotfiles}"
+    if [[ -d $dest ]]; then
+        echo "Dotfiles already installed in $dest"
+    else
+        echo "Install dotfiles"
+        git clone https://github.com/arthurc0102/dotfiles.git "$dest"
+    fi
+    exec zsh "$dest/setup.zsh"
+fi
+
+# Export before sourcing dot-zshenv, which only defaults DOTFILES_HOME to ~/.dotfiles when it is unset.
+export DOTFILES_HOME=$repo_root
+source "$DOTFILES_HOME/stow/dot-zshenv"  # Load variables, like XDG etc.
 
 install_uv() {
     if command -v uv > /dev/null; then
@@ -118,11 +129,6 @@ setup_local_config() {
 
 
 main() {
-    check
-
-    install_dotfiles
-    echo
-
     link_config_files stow
     echo
 
