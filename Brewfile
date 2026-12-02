@@ -1,4 +1,4 @@
-tap "netbirdio/tap"
+tap "netbirdio/tap", trusted: true
 brew "awscli"
 brew "cloudflared"
 brew "colima"
