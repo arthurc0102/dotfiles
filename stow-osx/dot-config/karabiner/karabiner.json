@@ -17,8 +17,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -40,8 +39,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -69,8 +67,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -100,8 +97,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -136,8 +132,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -167,8 +162,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -203,8 +197,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -234,8 +227,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -271,8 +263,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -302,8 +293,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -338,8 +328,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -369,8 +358,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -405,8 +393,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -436,8 +423,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -472,8 +458,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
@@ -503,8 +488,7 @@
                                             "^dev\\.herdr\\.app$",
                                             "com\\.todesktop\\.230313mzl4w4u92",
                                             "^com\\.microsoft\\.VSCode$",
-                                            "^com\\.microsoft\\.VSCodeInsiders$",
-                                            "^com\\.google\\.antigravity$"
+                                            "^com\\.microsoft\\.VSCodeInsiders$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
