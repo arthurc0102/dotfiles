@@ -71,8 +71,6 @@ install_vite_plus() {
         echo "Skip Vite+ installation because it is already installed"
     else
         echo "Install Vite+"
-        # The shared .zshenv sources Vite+'s environment and exports
-        # VP_SELF_SETUP_NO_MODIFY_PATH, so the installer leaves shell profiles alone.
         curl -fsSL https://vite.plus | bash
     fi
 }
