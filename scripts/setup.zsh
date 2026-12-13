@@ -43,7 +43,8 @@ if [[ ! -f "$repo_root/stow/dot-zshenv" ]]; then
     exec zsh "$script"
 fi
 
-# Load the checkout's environment before linking the startup files.
+# Load the checkout's environment (XDG etc.) before linking the startup files. Export
+# DOTFILES_HOME first: the shared .zshenv only defaults it to ~/.dotfiles when it is unset.
 export DOTFILES_HOME=$repo_root
 source "$DOTFILES_HOME/stow/dot-config/zsh/dot-zshenv"
 
@@ -70,9 +71,9 @@ install_vite_plus() {
         echo "Skip Vite+ installation because it is already installed"
     else
         echo "Install Vite+"
-        # The shared .zshenv already sources Vite+'s environment. Prevent the
-        # installer from appending another source line to a Stow-managed file.
-        curl -fsSL https://vite.plus | VP_SELF_SETUP_NO_MODIFY_PATH=1 bash
+        # The shared .zshenv sources Vite+'s environment and exports
+        # VP_SELF_SETUP_NO_MODIFY_PATH, so the installer leaves shell profiles alone.
+        curl -fsSL https://vite.plus | bash
     fi
 }
 

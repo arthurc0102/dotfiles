@@ -25,6 +25,9 @@ export UV_NO_MODIFY_PATH=true
 
 # Vite+ (split layout: env scripts in $XDG_CONFIG_HOME/vite-plus, bin in $XDG_DATA_HOME/vite-plus/bin)
 # Do not set VP_HOME: it pins the legacy single-root layout.
+# Stop vp from appending `. env` lines to shell profiles (this file and .zshrc are Stow-managed).
+# vp reads it on install and when it repairs a missing env file; the env file is still written.
+export VP_SELF_SETUP_NO_MODIFY_PATH=1
 # The env file always moves its bin (node, npm, pnpm shims) to the front of PATH, so source it
 # only when that bin is missing; otherwise it would shadow mise's node in child shells.
 if [[ -f "$XDG_CONFIG_HOME/vite-plus/env" ]] && (( ! ${path[(Ie)$XDG_DATA_HOME/vite-plus/bin]} )); then
