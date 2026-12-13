@@ -43,10 +43,9 @@ if [[ ! -f "$repo_root/stow/dot-zshenv" ]]; then
     exec zsh "$script"
 fi
 
-# Load the checkout's environment (XDG etc.) before linking the startup files. Export
-# DOTFILES_HOME first: the shared .zshenv only defaults it to ~/.dotfiles when it is unset.
+# Export before sourcing dot-zshenv, which only defaults DOTFILES_HOME to ~/.dotfiles when it is unset.
 export DOTFILES_HOME=$repo_root
-source "$DOTFILES_HOME/stow/dot-config/zsh/dot-zshenv"
+source "$DOTFILES_HOME/stow/dot-config/zsh/dot-zshenv"  # Load variables, like XDG etc.
 
 install_uv() {
     if command -v uv > /dev/null; then
