@@ -14,7 +14,7 @@ ZSH_COMPDUMP="$ZSH_CACHE_DIR/zcompdump-$ZSH_VERSION"
 
 ## History
 
-HISTFILE="$XDG_STATE_HOME/zsh/history"
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
 
 [[ ! -d $(dirname $HISTFILE) ]] && mkdir -p "$(dirname $HISTFILE)"
 

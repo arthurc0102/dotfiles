@@ -16,6 +16,19 @@ Or clone it yourself and run `make setup` (or `scripts/setup.zsh`) from the clon
 
 ## Setup
 
+### Zsh
+
+After updating an existing checkout, run the following from the repo root to
+link the shared `.zshenv` without running the tool installers:
+
+```sh
+stow --dotfiles --no-folding --restow --target="$HOME" --ignore='.gitkeep' stow
+```
+
+Both shells that start with `ZDOTDIR` set and shells that start without it use
+the same environment. If Stow reports a conflict with an existing local
+`~/.config/zsh/.zshenv`, review and preserve its contents before relinking.
+
 ### Git
 
 Update name and email in [git config](./stow/dot-config/git/config)
