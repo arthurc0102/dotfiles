@@ -8,7 +8,11 @@ export XDG_STATE_HOME="$HOME/.local/state"
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 
 # System Config
-export PATH="$HOME/.local/bin:$PATH"
+# Every zsh reads this file, nested and `zsh -c` shells included, because they inherit ZDOTDIR.
+# Add PATH entries only when missing, so a child shell keeps the order its parent set up
+# (mise tools, an active venv) instead of pushing these dirs back in front of it.
+(( ${path[(Ie)$HOME/.local/bin]} )) || path=("$HOME/.local/bin" $path)
+export PATH
 export PAGER="less -FX"
 
 # Homebrew
@@ -21,7 +25,11 @@ export UV_NO_MODIFY_PATH=true
 
 # Vite+ (split layout: env scripts in $XDG_CONFIG_HOME/vite-plus, bin in $XDG_DATA_HOME/vite-plus/bin)
 # Do not set VP_HOME: it pins the legacy single-root layout.
-[[ -f "$XDG_CONFIG_HOME/vite-plus/env" ]] && . "$XDG_CONFIG_HOME/vite-plus/env"
+# The env file always moves its bin (node, npm, pnpm shims) to the front of PATH, so source it
+# only when that bin is missing; otherwise it would shadow mise's node in child shells.
+if [[ -f "$XDG_CONFIG_HOME/vite-plus/env" ]] && (( ! ${path[(Ie)$XDG_DATA_HOME/vite-plus/bin]} )); then
+    . "$XDG_CONFIG_HOME/vite-plus/env"
+fi
 
 # go (XDG-ify the remaining defaults; GOROOT/GOBIN are managed per-version by mise)
 # GOPATH/GOMODCACHE are version-independent and safe to share across all versions.
