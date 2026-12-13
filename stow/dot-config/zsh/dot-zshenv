@@ -1,0 +1,47 @@
+# XDG
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_STATE_HOME="$HOME/.local/state"
+
+# ZSH
+export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
+
+# System Config
+# Every zsh reads this file, nested and `zsh -c` shells included, because they inherit ZDOTDIR.
+# Add PATH entries only when missing, so a child shell keeps the order its parent set up
+# (mise tools, an active venv) instead of pushing these dirs back in front of it.
+(( ${path[(Ie)$HOME/.local/bin]} )) || path=("$HOME/.local/bin" $path)
+export PATH
+export PAGER="less -FX"
+
+# Homebrew
+export HOMEBREW_NO_ANALYTICS=1
+
+# uv
+export UV_MANAGED_PYTHON=true
+export UV_PYTHON_INSTALL_BIN=false
+export UV_NO_MODIFY_PATH=true
+
+# Vite+ (split layout: env scripts in $XDG_CONFIG_HOME/vite-plus, bin in $XDG_DATA_HOME/vite-plus/bin)
+# Do not set VP_HOME: it pins the legacy single-root layout.
+# Stop vp from appending `. env` lines to shell profiles (this file and .zshrc are Stow-managed).
+# vp reads it on install and when it repairs a missing env file; the env file is still written.
+export VP_SELF_SETUP_NO_MODIFY_PATH=1
+# The env file always moves its bin (node, npm, pnpm shims) to the front of PATH, so source it
+# only when that bin is missing; otherwise it would shadow mise's node in child shells.
+if [[ -f "$XDG_CONFIG_HOME/vite-plus/env" ]] && (( ! ${path[(Ie)$XDG_DATA_HOME/vite-plus/bin]} )); then
+    . "$XDG_CONFIG_HOME/vite-plus/env"
+fi
+
+# go (XDG-ify the remaining defaults; GOROOT/GOBIN are managed per-version by mise)
+# GOPATH/GOMODCACHE are version-independent and safe to share across all versions.
+export GOPATH="$XDG_DATA_HOME/go"
+export GOENV="$XDG_CONFIG_HOME/go/env"
+export GOCACHE="$XDG_CACHE_HOME/go-build"
+
+# Terraform
+export TFLINT_PLUGIN_DIR="${XDG_CACHE_HOME}/tflint.d"
+
+# My Dotfiles
+export DOTFILES_HOME="${DOTFILES_HOME:-${HOME}/.dotfiles}"

@@ -514,16 +514,9 @@ zinit wait lucid for \
 
 # Vite+ configs
 
-# DO NOT DELETE the marker line below.
-#
-# The vite-plus installer (curl -fsSL https://vite.plus | bash) does a literal
-# string match over this file for the env path. On a match it treats the shell
-# as "already configured" and skips appending its own block; delete it and the
-# next install/update bluntly re-appends `. "/absolute/home/.config/vite-plus/env"`
-# into this rc. Keep the string byte-for-byte: the $HOME form, no expansion.
-# The path is the split layout's <CONFIG>/env; it would change if VP_HOME were set.
-#
-# vite-plus installer marker: $HOME/.config/vite-plus/env
+# vp does not append its own `. env` line here: the shared .zshenv exports
+# VP_SELF_SETUP_NO_MODIFY_PATH. (vp 1.10 parses profiles and ignores comments,
+# so a marker comment no longer stops it.)
 #
 # PATH is already set up by dot-zshenv sourcing the same env file. Re-sourcing it
 # here is for completion: env only registers `compdef` when compdef exists, and

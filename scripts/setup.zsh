@@ -45,7 +45,7 @@ fi
 
 # Export before sourcing dot-zshenv, which only defaults DOTFILES_HOME to ~/.dotfiles when it is unset.
 export DOTFILES_HOME=$repo_root
-source "$DOTFILES_HOME/stow/dot-zshenv"  # Load variables, like XDG etc.
+source "$DOTFILES_HOME/stow/dot-config/zsh/dot-zshenv"  # Load variables, like XDG etc.
 
 install_uv() {
     if command -v uv > /dev/null; then
@@ -71,14 +71,6 @@ install_vite_plus() {
     else
         echo "Install Vite+"
         curl -fsSL https://vite.plus | bash
-    fi
-
-    # The Vite+ installer always writes its own `. "<env>"` line into $ZDOTDIR/.zshenv.
-    # Our ~/.zshenv (dot-zshenv) already sources the env file, and $ZDOTDIR/.zshenv would only be read
-    # by shells that inherit ZDOTDIR (e.g. nested shells), re-prepending the Vite+ bin to PATH, so remove it.
-    # Use `if` instead of `[[ ]] && rm`: a false test would be the function's exit status and abort under `set -e`.
-    if [[ -f "$ZDOTDIR/.zshenv" ]]; then
-        rm -vf "$ZDOTDIR/.zshenv"
     fi
 }
 
